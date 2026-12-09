@@ -33,10 +33,8 @@
   font-family:"SGS Hei";src:url("fonts/sgs-hei.woff2?v=3") format("woff2");
   font-weight:400;font-style:normal;font-display:swap;
 }
-@font-face{
-  font-family:"SGS Hei";src:url("fonts/sgs-hei-md.woff2?v=3") format("woff2");
-  font-weight:500;font-style:normal;font-display:swap;
-}
+/* 2026-12-09 瘦身：中文 500 字重（1.26MB）下线，500 回落到 400。
+   首屏字体从 3.8MB 降到 2.5MB；英文 Inter 的 500 只有 12KB，保留。 */
 @font-face{
   font-family:"SGS Hei";src:url("fonts/sgs-hei-bd.woff2?v=3") format("woff2");
   font-weight:700;font-style:normal;font-display:swap;
