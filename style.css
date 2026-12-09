@@ -30,25 +30,25 @@
    · 五款字体仅授权非商用学习使用，不得用于商业发行（我的 → 免责声明里有说明）
    ⚠ 换字体文件时把 URL 上的 ?v= 加 1，浏览器对字体缓存很久 */
 @font-face{
-  font-family:"SGS Hei";src:url("https://cdn.jsdelivr.net/gh/huoshullll/sanguosha-heroes@main/fonts/sgs-hei.woff2?v=3") format("woff2");
+  font-family:"SGS Hei";src:url("fonts/sgs-hei.woff2?v=3") format("woff2");
   font-weight:400;font-style:normal;font-display:swap;
 }
 /* 2026-12-09 瘦身：中文 500 字重（1.26MB）下线，500 回落到 400。
    首屏字体从 3.8MB 降到 2.5MB；英文 Inter 的 500 只有 12KB，保留。 */
 @font-face{
-  font-family:"SGS Hei";src:url("https://cdn.jsdelivr.net/gh/huoshullll/sanguosha-heroes@main/fonts/sgs-hei-bd.woff2?v=3") format("woff2");
+  font-family:"SGS Hei";src:url("fonts/sgs-hei-bd.woff2?v=3") format("woff2");
   font-weight:700;font-style:normal;font-display:swap;
 }
 @font-face{
-  font-family:"SGS Inter";src:url("https://cdn.jsdelivr.net/gh/huoshullll/sanguosha-heroes@main/fonts/sgs-inter.woff2?v=3") format("woff2");
+  font-family:"SGS Inter";src:url("fonts/sgs-inter.woff2?v=3") format("woff2");
   font-weight:400;font-style:normal;font-display:swap;
 }
 @font-face{
-  font-family:"SGS Inter";src:url("https://cdn.jsdelivr.net/gh/huoshullll/sanguosha-heroes@main/fonts/sgs-inter-md.woff2?v=3") format("woff2");
+  font-family:"SGS Inter";src:url("fonts/sgs-inter-md.woff2?v=3") format("woff2");
   font-weight:500;font-style:normal;font-display:swap;
 }
 @font-face{
-  font-family:"SGS Inter";src:url("https://cdn.jsdelivr.net/gh/huoshullll/sanguosha-heroes@main/fonts/sgs-inter-bd.woff2?v=3") format("woff2");
+  font-family:"SGS Inter";src:url("fonts/sgs-inter-bd.woff2?v=3") format("woff2");
   font-weight:700;font-style:normal;font-display:swap;
 }
 
