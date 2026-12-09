@@ -91,3 +91,16 @@ cards_index.json      卡牌索引
 史料正文 `history`、卡牌图、未实装库。史料模块代码在，但 `data/history/` 没有正文，模块入口已被隐藏。
 
 `services/cloudAuth.js` 指向线上 `api/v1` 账号接口，本地没有后端，账号相关功能会失败，浏览与筛选不受影响。
+## 访问速度（2026-12-09 实测记录）
+
+站点部署在 `https://huoshullll.github.io/sanguosha-heroes/`，从国内访问偏慢，实测过几种改法：
+
+- **GitHub Pages**：单个 58KB 首页 1.2~2.9 秒，10 次里 2 次 30 秒超时；33KB 的 `data/index.json` 偶发 27 秒。
+- **jsDelivr 镜像**：未缓存的文件会被 301 到 `raw.githubusercontent.com`，国内直连不通，首屏会卡在「正在载入版本清单」，已回滚。
+- **ghfast 等 GitHub 代理**：能通但更慢，3MB 数据 32 秒，不适合当图源。
+- **Tiana**：Web 归档上限 16 MiB / 4096 个文件，装不下 366MB；文件存储的 URL 需要登录态（公开访问 403），不能当图源。
+
+结论：这站要快，只能上国内对象存储 + CDN（腾讯云 COS / 阿里云 OSS 之类），把 `images/`、`fonts/`、`data/` 挂到自己的域名下。
+GitHub 仓库继续当源码与版本管理用。
+
+已做的瘦身：中文 500 字重字体下线，中文 700 字重保留，首屏字体从 3.8MB 降到 2.5MB。
