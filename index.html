@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261017">
 <meta name="theme-color" content="#840A0B">
 <!-- 自托管字体（2026-10-17）：提前抢带宽，避免首屏字形从系统字体跳到苹果黑体 -->
-<link rel="preload" href="fonts/sgs-hei.woff2?v=3" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/sgs-inter.woff2?v=3" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/huoshullll/sanguosha-heroes@main/fonts/sgs-hei.woff2?v=3" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/huoshullll/sanguosha-heroes@main/fonts/sgs-inter.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=0027342889">
 <link rel="stylesheet" href="history.css?v=0027342888">
 <link rel="stylesheet" href="moegirl/mg.css?v=288f01588f">
@@ -38,6 +38,9 @@
                    与 Android 包同号，源头是 sgs-heroes-mobile/tools/manifest_merged.xml 的 versionName；
                    每次改动都要往 data/changelog.json 最前面加一条更新说明（两处版本号保持一致）*/
 window.__SGS_APP_V='3.0.63';</script>
+<script>/* 资源镜像：大文件（图片/字体/数据/音频）走 jsDelivr，HTML/JS/CSS 仍在本站。
+   想完全离线用本地资源，把这里改成空串 window.__SGS_CDN='' 即可。 */
+window.__SGS_CDN='https://cdn.jsdelivr.net/gh/huoshullll/sanguosha-heroes@main/';</script>
 <script>window.__SGS_ASSET_V='0027342888';</script>
 </head>
 <body data-tab="home">
@@ -192,7 +195,7 @@ window.__SGS_APP_V='3.0.63';</script>
         <div class="banner-bg" aria-hidden="true"></div>
         <!-- ?v= 是品牌图的换图计数器：图片不进 __SGS_ASSET_V 的哈希，URL 不变会被长期缓存，
              换图时把数字 +1（2026-10-17 换成用户自备的金色书法标）。 -->
-        <img class="brand-logo" src="images/brand/sgs-logo.png?v=2" alt="三国杀" aria-hidden="true">
+        <img class="brand-logo" src="https://cdn.jsdelivr.net/gh/huoshullll/sanguosha-heroes@main/images/brand/sgs-logo.png?v=2" alt="三国杀" aria-hidden="true">
         <div class="banner-text">
           <p class="banner-sub" id="dailyDate">—</p>
           <div class="daily-meta">

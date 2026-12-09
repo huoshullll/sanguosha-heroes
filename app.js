@@ -30,7 +30,10 @@
      走 sk() 作用域 → 与收藏 / 历史一样按本机账号隔离；登录态再经 syncSoon() 写进账号档案。 */
   const SEC_PREF_KEY = 'sgs.secUnfold';
   const USER_KEY = 'sgs.user';      // 登录会话镜像（权威来源：sgs_current_session）
-  const DATA_DIR = 'data/';
+  /* 资源镜像（2026-12-09）：线上把大文件放到 jsDelivr，HTML/JS/CSS 留在 GitHub Pages。
+     由 index.html 注入 window.__SGS_CDN；本地离线用时把它置空串即可回落到同源相对路径。 */
+  const CDN = (typeof window.__SGS_CDN === 'string') ? window.__SGS_CDN : '';
+  const DATA_DIR = CDN + 'data/';
   /* 资产版本串：由 index.html 注入（v2/bump_asset_version.py 维护）。
      平台 CDN 的边缘缓存会按内容编码分层，不带版本串的 URL 可能长时间拿到旧文件
      （实测：发新版后 Chrome 协商 br 拿到的仍是上一次发布的 app.js），故数据 JSON 一并挂上。
@@ -69,8 +72,12 @@
   //         并修掉孙尚香那张 0 字节空壳（后续编号已前移，必须 +1 破缓存）。
   // sgs 2：2026-10-23 23:5x 谋杨奉 il/av/sk 由官方剪影换成秋华活动页正式立绘，
   //         必须 +1 让所有客户端丢掉旧的剪影缓存。
-  const imgV = (u, version) => (u && IMG_V[version]
-    ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'iv=' + IMG_V[version] : u);
+  const imgV = (u, version) => {
+    if (!u) return u;
+    const p = (CDN && u.indexOf('images/') === 0) ? CDN + u : u;   // 图片走镜像
+    return IMG_V[version]
+      ? p + (p.indexOf('?') < 0 ? '?' : '&') + 'iv=' + IMG_V[version] : p;
+  };
   const rawAsset = (version, kind, name) => `images/${version}/${kind}/${name}.webp`;
   const assetPath = (version, kind, name) => imgV(rawAsset(version, kind, name), version);
 
@@ -440,7 +447,7 @@
      渲染：moegirl/mg.js（window.MG，embed 模式）  样式：moegirl/mg.css
      范围：只接测试版；app / 轻量版 / 线上不含这段代码。
      版权：萌娘百科 CC BY-NC-SA 3.0 CN —— 面板必须保留署名与原文链接，且不得商用。 */
-  const MG_BASE = 'moegirl/';
+  const MG_BASE = CDN + 'moegirl/';
   let wikiList = null;          // index.json 缓存（已抓下来的武将，列表只拉这一份）
   let wikiCat = null;           // catalog.json 缓存（萌娘导航表：13 个系列 → 势力 → 武将）
   let wikiInited = false;
@@ -4786,7 +4793,7 @@
      默认开启；「我的 → 偏好与设置 → 背景音乐」可长期关闭（存档 sgs.bgm=0，
      之后每次启动都不播）。与台词语音互斥，切后台自动暂停、回前台续播。 */
   const BGM_KEY = 'sgs.bgm';
-  const BGM_URL = 'audio/bgm-outgame.v1.mp3';
+  const BGM_URL = CDN + 'audio/bgm-outgame.v1.mp3';
   const BGM_VOL = 0.32;                       // 背景乐压低，不抢台词
   const BGM_FADE_IN = 1400, BGM_FADE_OUT = 700;
   const BGM = { el: null, tick: 0, ducked: false, started: false };
